@@ -1,0 +1,1051 @@
+/* ================================================================
+   UNITYBUCKS — HERITAGE SHOWCASE THEME
+   PySide6 / Qt QSS
+   ================================================================ */
+
+
+/* ================================================================
+   GLOBAL
+   ================================================================ */
+
+QMainWindow,
+QWidget {
+    background-color: #100D09;
+    color: #F1D69A;
+    font-family: "DejaVu Sans", "Noto Sans", sans-serif;
+    font-size: 12px;
+}
+
+QMainWindow {
+    background-color: #100D09;
+}
+
+
+/* ================================================================
+   SIDEBAR
+   ================================================================ */
+
+QFrame#Sidebar {
+    background-color: #32170D;
+    border: none;
+    border-right: 1px solid #8F6A32;
+}
+
+QFrame#Sidebar QLabel {
+    background-color: transparent;
+}
+
+
+/* ================================================================
+   MAIN DASHBOARD CARDS
+   ================================================================ */
+
+QFrame#Card {
+    background-color: #1C160F;
+    border: 1px solid #8F6A32;
+    border-radius: 9px;
+}
+
+
+/* ================================================================
+   DISH SHOWCASE CARD
+   ================================================================ */
+
+QFrame#DishCard {
+    background-color: #21160E;
+    border: 1px solid #A77A35;
+    border-radius: 9px;
+}
+
+QFrame#DishCard:hover {
+    border: 1px solid #D6A23D;
+}
+
+
+/* ================================================================
+   DISH PHOTO
+
+   IMPORTANT:
+   There is deliberately NO dark overlay / blur strip here.
+   The cultural cup/holder artwork stays unobstructed.
+   ================================================================ */
+
+QFrame#DishPhotoArea {
+    background-color: #17100A;
+
+    border: none;
+
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+QLabel#DishImage {
+    background-color: #17100A;
+
+    border: none;
+
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+
+/* ================================================================
+   TRANSPARENT TEXT OVER PHOTO
+
+   Text readability shadow is handled by dashboard.py through
+   QGraphicsDropShadowEffect. QSS adds NO background strip.
+   ================================================================ */
+
+QWidget#DishTextOverlay {
+    background-color: transparent;
+    border: none;
+}
+
+QLabel#DishName {
+    background-color: transparent;
+
+    color: #FFE2A0;
+
+    border: none;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QLabel#DishRegion {
+    background-color: transparent;
+
+    color: #F0D39A;
+
+    border: none;
+
+    font-size: 10px;
+}
+
+
+/* ================================================================
+   DISH OPERATIONAL FOOTER
+   ================================================================ */
+
+QFrame#DishControls {
+    background-color: #21160E;
+
+    border: none;
+    border-top: 1px solid #6D4B25;
+
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+QLabel#DishPrice {
+    background-color: transparent;
+
+    color: #F1C35F;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ================================================================
+   INFO BUTTON
+   ================================================================ */
+
+QPushButton#InfoButton {
+    background-color: rgba(31, 15, 7, 215);
+
+    color: #F6C95D;
+
+    border: 1px solid #D6A23D;
+    border-radius: 14px;
+
+    padding: 0px;
+
+    min-width: 28px;
+    max-width: 28px;
+
+    min-height: 28px;
+    max-height: 28px;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+QPushButton#InfoButton:hover {
+    background-color: #D6A23D;
+
+    color: #100D09;
+
+    border-color: #F1CD72;
+}
+
+QPushButton#InfoButton:pressed {
+    background-color: #A96F20;
+
+    color: #100D09;
+
+    border-color: #A96F20;
+}
+
+
+/* ================================================================
+   ALERT BANNER
+   ================================================================ */
+
+QFrame#AlertBanner {
+    background-color: #4A1E0D;
+
+    border: 1px solid #D6A23D;
+    border-radius: 8px;
+}
+
+QFrame#AlertBanner QLabel {
+    background-color: transparent;
+
+    color: #FFE4A6;
+
+    font-weight: 600;
+}
+
+
+/* ================================================================
+   LABELS / TYPOGRAPHY
+   ================================================================ */
+
+QLabel {
+    background-color: transparent;
+
+    color: #F1D69A;
+}
+
+QLabel#PageTitle {
+    color: #F4D58B;
+
+    font-size: 23px;
+    font-weight: 700;
+}
+
+QLabel#SectionTitle {
+    color: #D6A23D;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+QLabel#MutedLabel {
+    color: #B89A6A;
+
+    font-size: 11px;
+}
+
+QLabel#KpiValue {
+    color: #E4B64F;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+QLabel#CulturalAccent {
+    background-color: #29190E;
+
+    color: #D6A23D;
+
+    border: none;
+    border-left: 3px solid #D6A23D;
+    border-radius: 4px;
+
+    padding: 7px 10px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* ================================================================
+   GENERIC BUTTON
+   ================================================================ */
+
+QPushButton {
+    background-color: #2B1C11;
+
+    color: #F1D69A;
+
+    border: 1px solid #76552C;
+    border-radius: 6px;
+
+    padding: 6px 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #3B2413;
+
+    border-color: #D6A23D;
+}
+
+QPushButton:pressed {
+    background-color: #D6A23D;
+
+    color: #100D09;
+
+    border-color: #D6A23D;
+}
+
+QPushButton:disabled {
+    background-color: #21160F;
+
+    color: #725D3D;
+
+    border-color: #49331E;
+}
+
+
+/* ================================================================
+   SIDEBAR NAVIGATION
+   ================================================================ */
+
+QPushButton#NavButton {
+    background-color: transparent;
+
+    color: #C8A875;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    padding: 9px 11px;
+
+    text-align: left;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#NavButton:hover {
+    background-color: #4A1E0D;
+
+    color: #F1D69A;
+
+    border-color: #70431F;
+}
+
+QPushButton#NavButton[active="true"] {
+    background-color: #D6A23D;
+
+    color: #100D09;
+
+    border-color: #E7BB58;
+
+    font-weight: 700;
+}
+
+QPushButton#NavButton[active="true"]:hover {
+    background-color: #E0AD48;
+
+    color: #100D09;
+}
+
+
+/* ================================================================
+   FILTER PILLS
+   ================================================================ */
+
+QPushButton#FilterPill {
+    background-color: #281A10;
+
+    color: #C5A66F;
+
+    border: 1px solid #725129;
+    border-radius: 11px;
+
+    padding: 3px 8px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+QPushButton#FilterPill:hover {
+    color: #F1D69A;
+
+    border-color: #D6A23D;
+}
+
+QPushButton#FilterPill:checked,
+QPushButton#FilterPill[checked="true"] {
+    background-color: #D6A23D;
+
+    color: #100D09;
+
+    border-color: #E6B750;
+
+    font-weight: 700;
+}
+
+
+/* ================================================================
+   SOLD BUTTON
+   ================================================================ */
+
+QPushButton#SoldButton {
+    background-color: #B64016;
+
+    color: #FFF0CF;
+
+    border: 1px solid #D37A27;
+    border-radius: 5px;
+
+    padding: 4px 8px;
+
+    min-height: 18px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QPushButton#SoldButton:hover {
+    background-color: #D04C18;
+
+    border-color: #E4A13B;
+}
+
+QPushButton#SoldButton:pressed {
+    background-color: #8D2A10;
+
+    border-color: #B15A20;
+}
+
+QPushButton#SoldButton:disabled {
+    background-color: #49301E;
+
+    color: #80694A;
+
+    border-color: #594126;
+}
+
+
+/* ================================================================
+   EQUIPMENT SERVICE BUTTON
+   ================================================================ */
+
+QPushButton#ServiceButton {
+    background-color: #D6A23D;
+
+    color: #140E08;
+
+    border: 1px solid #E6BC5C;
+    border-radius: 5px;
+
+    padding: 3px 5px;
+
+    min-width: 82px;
+    min-height: 19px;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+QPushButton#ServiceButton:hover {
+    background-color: #E7B94F;
+
+    color: #100D09;
+
+    border-color: #F1CD78;
+}
+
+QPushButton#ServiceButton:pressed {
+    background-color: #A97023;
+
+    color: #100D09;
+
+    border-color: #A97023;
+}
+
+
+/* ================================================================
+   RESTOCK BUTTON
+   ================================================================ */
+
+QPushButton#RestockButton {
+    background-color: #342414;
+
+    color: #F1D69A;
+
+    border: 1px solid #A77A35;
+    border-radius: 5px;
+
+    padding: 0px;
+
+    min-width: 28px;
+    max-width: 30px;
+
+    min-height: 24px;
+    max-height: 26px;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+QPushButton#RestockButton:hover {
+    background-color: #D6A23D;
+
+    color: #100D09;
+
+    border-color: #E8BD5A;
+}
+
+QPushButton#RestockButton:pressed {
+    background-color: #A97023;
+
+    color: #100D09;
+}
+
+
+/* ================================================================
+   DANGER BUTTON
+   ================================================================ */
+
+QPushButton#DangerButton {
+    background-color: #8D2A10;
+
+    color: #FFF0D0;
+
+    border: 1px solid #C45120;
+    border-radius: 6px;
+
+    padding: 6px 12px;
+
+    font-weight: 700;
+}
+
+QPushButton#DangerButton:hover {
+    background-color: #B64016;
+
+    border-color: #D87B2C;
+}
+
+QPushButton#DangerButton:pressed {
+    background-color: #70200D;
+
+    border-color: #8D2A10;
+}
+
+QPushButton#DangerButton:disabled {
+    background-color: #3A251A;
+
+    color: #745D46;
+
+    border-color: #4D3423;
+}
+
+
+/* ================================================================
+   TABLES
+   ================================================================ */
+
+QTableWidget {
+    background-color: #18120D;
+
+    alternate-background-color: #21170F;
+
+    color: #EFD49A;
+
+    border: 1px solid #684A27;
+    border-radius: 6px;
+
+    gridline-color: #49311C;
+
+    selection-background-color: #4B2A16;
+    selection-color: #FFE2A0;
+
+    outline: none;
+}
+
+QTableWidget::item {
+    padding: 3px 5px;
+
+    border: none;
+}
+
+QTableWidget::item:hover {
+    background-color: #2A1B11;
+}
+
+QTableWidget::item:selected {
+    background-color: #4B2A16;
+
+    color: #FFE2A0;
+}
+
+QTableCornerButton::section {
+    background-color: #9D3212;
+
+    border: none;
+    border-right: 1px solid #70431F;
+    border-bottom: 1px solid #D6A23D;
+}
+
+
+/* ================================================================
+   TABLE HEADERS
+   ================================================================ */
+
+QHeaderView {
+    background-color: #9D3212;
+}
+
+QHeaderView::section {
+    background-color: #9D3212;
+
+    color: #F5D487;
+
+    border: none;
+    border-right: 1px solid #70431F;
+    border-bottom: 1px solid #D6A23D;
+
+    padding: 4px 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* ================================================================
+   RECIPE / PURCHASE PLAN TABLE
+   ================================================================ */
+
+QTableWidget#RecipeTable {
+    background-color: #18120D;
+
+    alternate-background-color: #21170F;
+
+    color: #F1D69A;
+
+    border: 1px solid #8F6A32;
+    border-radius: 7px;
+
+    selection-background-color: #342011;
+    selection-color: #F1D69A;
+}
+
+QTableWidget#RecipeTable::item {
+    padding: 4px 6px;
+}
+
+QTableWidget#RecipeTable QHeaderView::section {
+    background-color: #8D2A10;
+
+    color: #F5D487;
+
+    border: none;
+    border-right: 1px solid #6D421F;
+    border-bottom: 1px solid #D6A23D;
+
+    padding: 5px 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* ================================================================
+   DISH DETAIL DIALOG
+   ================================================================ */
+
+QDialog#DishDetailDialog {
+    background-color: #160F09;
+
+    color: #F1D69A;
+
+    border: 1px solid #A77A35;
+}
+
+QDialog#DishDetailDialog QLabel {
+    background-color: transparent;
+}
+
+QLabel#DialogImage {
+    background-color: #100D09;
+
+    border: 1px solid #8F6A32;
+    border-radius: 8px;
+
+    padding: 3px;
+}
+
+
+/* ================================================================
+   PURCHASE PLAN DIALOG
+   ================================================================ */
+
+QDialog#PurchasePlanDialog {
+    background-color: #160F09;
+
+    color: #F1D69A;
+
+    border: 1px solid #A77A35;
+}
+
+QDialog#PurchasePlanDialog QLabel {
+    background-color: transparent;
+}
+
+QFrame#PurchaseSuccess {
+    background-color: #182315;
+
+    border: 1px solid #3F8F45;
+    border-radius: 8px;
+}
+
+
+/* ================================================================
+   COMBO BOX
+   ================================================================ */
+
+QComboBox {
+    background-color: #291D13;
+
+    color: #F1D69A;
+
+    border: 1px solid #76552C;
+    border-radius: 6px;
+
+    padding: 5px 26px 5px 8px;
+
+    min-height: 20px;
+}
+
+QComboBox:hover {
+    border-color: #D6A23D;
+}
+
+QComboBox:focus {
+    border-color: #D6A23D;
+}
+
+QComboBox:disabled {
+    background-color: #21160F;
+
+    color: #705B3D;
+
+    border-color: #49331E;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+
+    width: 23px;
+
+    border: none;
+    border-left: 1px solid #654722;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #21160F;
+
+    color: #F1D69A;
+
+    border: 1px solid #8F6A32;
+
+    selection-background-color: #D6A23D;
+    selection-color: #100D09;
+
+    outline: none;
+}
+
+
+/* ================================================================
+   LINE EDIT
+   ================================================================ */
+
+QLineEdit {
+    background-color: #291D13;
+
+    color: #F1D69A;
+
+    border: 1px solid #76552C;
+    border-radius: 6px;
+
+    padding: 6px 8px;
+
+    selection-background-color: #D6A23D;
+    selection-color: #100D09;
+}
+
+QLineEdit:hover {
+    border-color: #A77A35;
+}
+
+QLineEdit:focus {
+    border-color: #D6A23D;
+}
+
+
+/* ================================================================
+   SPIN BOX
+   ================================================================ */
+
+QSpinBox,
+QDoubleSpinBox {
+    background-color: #1B120C;
+
+    color: #F1D69A;
+
+    border: 1px solid #76552C;
+    border-radius: 4px;
+
+    padding: 3px 16px 3px 5px;
+
+    min-height: 17px;
+
+    selection-background-color: #D6A23D;
+    selection-color: #100D09;
+}
+
+QSpinBox:hover,
+QDoubleSpinBox:hover {
+    border-color: #D6A23D;
+}
+
+QSpinBox:focus,
+QDoubleSpinBox:focus {
+    border-color: #D6A23D;
+}
+
+QSpinBox:disabled,
+QDoubleSpinBox:disabled {
+    background-color: #21160F;
+
+    color: #6F593C;
+
+    border-color: #49331E;
+}
+
+QSpinBox::up-button,
+QDoubleSpinBox::up-button {
+    background-color: #382415;
+
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+
+    width: 14px;
+
+    border: none;
+    border-left: 1px solid #60421F;
+}
+
+QSpinBox::down-button,
+QDoubleSpinBox::down-button {
+    background-color: #382415;
+
+    subcontrol-origin: border;
+    subcontrol-position: bottom right;
+
+    width: 14px;
+
+    border: none;
+    border-left: 1px solid #60421F;
+}
+
+QSpinBox::up-button:hover,
+QSpinBox::down-button:hover,
+QDoubleSpinBox::up-button:hover,
+QDoubleSpinBox::down-button:hover {
+    background-color: #D6A23D;
+}
+
+
+/* ================================================================
+   SCROLL AREA
+   ================================================================ */
+
+QScrollArea {
+    background-color: transparent;
+
+    border: none;
+}
+
+QScrollArea > QWidget > QWidget {
+    background-color: transparent;
+}
+
+
+/* ================================================================
+   VERTICAL SCROLLBAR
+   ================================================================ */
+
+QScrollBar:vertical {
+    background-color: #160F09;
+
+    width: 8px;
+    margin: 1px;
+
+    border: none;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #725129;
+
+    min-height: 25px;
+
+    border-radius: 3px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #D6A23D;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+
+    background: none;
+
+    border: none;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+
+/* ================================================================
+   HORIZONTAL SCROLLBAR
+   ================================================================ */
+
+QScrollBar:horizontal {
+    background-color: #160F09;
+
+    height: 8px;
+    margin: 1px;
+
+    border: none;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #725129;
+
+    min-width: 25px;
+
+    border-radius: 3px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #D6A23D;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0px;
+
+    background: none;
+
+    border: none;
+}
+
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: none;
+}
+
+
+/* ================================================================
+   GENERIC DIALOG
+   ================================================================ */
+
+QDialog {
+    background-color: #160F09;
+
+    color: #F1D69A;
+}
+
+QDialog QLabel {
+    background-color: transparent;
+}
+
+
+/* ================================================================
+   MESSAGE BOX
+   ================================================================ */
+
+QMessageBox {
+    background-color: #160F09;
+}
+
+QMessageBox QLabel {
+    background-color: transparent;
+
+    color: #F1D69A;
+
+    min-width: 260px;
+}
+
+QMessageBox QPushButton {
+    min-width: 82px;
+}
+
+
+/* ================================================================
+   STATUS BAR
+   ================================================================ */
+
+QStatusBar {
+    background-color: #100D09;
+
+    color: #B89A6A;
+
+    border-top: 1px solid #684A27;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+QStatusBar QLabel {
+    color: #B89A6A;
+}
+
+
+/* ================================================================
+   TOOLTIP
+   ================================================================ */
+
+QToolTip {
+    background-color: #291D13;
+
+    color: #F1D69A;
+
+    border: 1px solid #D6A23D;
+
+    padding: 5px;
+
+    opacity: 255;
+}
+
+
+/* ================================================================
+   ABSTRACT ITEM VIEW
+   ================================================================ */
+
+QAbstractItemView {
+    outline: none;
+}
+
+QAbstractItemView::item:selected {
+    background-color: #4B2A16;
+
+    color: #FFE2A0;
+}
+
+
+/* ================================================================
+   DISABLED LABEL
+   ================================================================ */
+
+QLabel:disabled {
+    color: #705B3D;
+}
