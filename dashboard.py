@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSpinBox,
+    QStackedWidget,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -25,6 +26,38 @@ from PySide6.QtWidgets import (
 )
 
 from data import INITIAL_INVENTORY, MENU_ITEMS, asset_path
+
+
+class _AspectFillLabel(QLabel):
+    """QLabel that center-crops a source pixmap to fill its available area."""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self._source_pixmap = QPixmap()
+        self.setAlignment(Qt.AlignCenter)
+
+    def set_source_pixmap(self, pixmap: QPixmap) -> None:
+        self._source_pixmap = pixmap
+        self._refresh_pixmap()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._refresh_pixmap()
+
+    def _refresh_pixmap(self) -> None:
+        if self._source_pixmap.isNull() or self.width() <= 0 or self.height() <= 0:
+            return
+
+        scaled = self._source_pixmap.scaled(
+            self.size(),
+            Qt.KeepAspectRatioByExpanding,
+            Qt.SmoothTransformation,
+        )
+
+        x = max(0, (scaled.width() - self.width()) // 2)
+        y = max(0, (scaled.height() - self.height()) // 2)
+        cropped = scaled.copy(x, y, self.width(), self.height())
+        self.setPixmap(cropped)
 
 
 class DashboardView(QWidget):
@@ -328,12 +361,119 @@ class DashboardView(QWidget):
     # ================================================================
 
     def _build_pantry_card(self) -> QFrame:
-        card, layout = self._make_card(
-            "Ingredient Pantry"
+        """Build the pantry as an image-first overview with an on-demand stock table."""
+        card = QFrame()
+        card.setObjectName("Card")
+
+        layout = QVBoxLayout(card)
+        layout.setContentsMargins(12, 11, 12, 11)
+        layout.setSpacing(8)
+
+        header_row = QHBoxLayout()
+        header_row.setSpacing(8)
+
+        self.pantry_heading = QLabel("Inventory Intelligence")
+        self.pantry_heading.setObjectName("SectionTitle")
+
+        self.pantry_toggle_button = QPushButton("Ingredient Stocks →")
+        self.pantry_toggle_button.setObjectName("PantryToggleButton")
+        self.pantry_toggle_button.setToolTip(
+            "Open the complete live ingredient stock table"
+        )
+        self.pantry_toggle_button.clicked.connect(
+            self._toggle_pantry_view
         )
 
-        self.pantry_table = QTableWidget(0, 6)
+        header_row.addWidget(self.pantry_heading)
+        header_row.addStretch(1)
+        header_row.addWidget(self.pantry_toggle_button)
+        layout.addLayout(header_row)
 
+        self.pantry_stack = QStackedWidget()
+        self.pantry_stack.setObjectName("PantryStack")
+
+        # ------------------------------------------------------------
+        # DEFAULT OVERVIEW — IMAGE FIRST
+        # ------------------------------------------------------------
+        overview = QFrame()
+        overview.setObjectName("PantryOverview")
+
+        overview_grid = QGridLayout(overview)
+        overview_grid.setContentsMargins(0, 0, 0, 0)
+        overview_grid.setSpacing(0)
+
+        self.pantry_hero = _AspectFillLabel()
+        self.pantry_hero.setObjectName("PantryHeroImage")
+        self.pantry_hero.setMinimumHeight(300)
+
+        hero_path = asset_path("assets/ui/pantry_hero.jpg")
+        hero_pixmap = QPixmap(hero_path)
+
+        if not hero_pixmap.isNull():
+            self.pantry_hero.set_source_pixmap(hero_pixmap)
+        else:
+            self.pantry_hero.setText(
+                "UNITYBUCKS\nInventory Intelligence"
+            )
+
+        overview_grid.addWidget(self.pantry_hero, 0, 0)
+
+        # Compact information panel floats over the bottom of the image.
+        summary_panel = QFrame()
+        summary_panel.setObjectName("PantryHeroSummary")
+
+        summary_layout = QVBoxLayout(summary_panel)
+        summary_layout.setContentsMargins(18, 14, 18, 14)
+        summary_layout.setSpacing(5)
+
+        eyebrow = QLabel("TODAY'S PANTRY")
+        eyebrow.setObjectName("PantryEyebrow")
+
+        self.pantry_summary_title = QLabel(
+            "Stock ready for service"
+        )
+        self.pantry_summary_title.setObjectName("PantryHeroTitle")
+
+        self.pantry_summary_text = QLabel(
+            "Live inventory status will appear here."
+        )
+        self.pantry_summary_text.setObjectName("PantryHeroText")
+        self.pantry_summary_text.setWordWrap(True)
+
+        open_stocks = QPushButton("View Ingredient Stocks")
+        open_stocks.setObjectName("PantryPrimaryButton")
+        open_stocks.clicked.connect(self._show_pantry_table)
+
+        summary_layout.addWidget(eyebrow)
+        summary_layout.addWidget(self.pantry_summary_title)
+        summary_layout.addWidget(self.pantry_summary_text)
+        summary_layout.addSpacing(3)
+        summary_layout.addWidget(open_stocks, 0, Qt.AlignLeft)
+
+        overview_grid.addWidget(
+            summary_panel,
+            0,
+            0,
+            Qt.AlignLeft | Qt.AlignRight | Qt.AlignBottom,
+        )
+
+        # ------------------------------------------------------------
+        # LIVE STOCK TABLE — EXISTING FUNCTIONALITY PRESERVED
+        # ------------------------------------------------------------
+        table_page = QFrame()
+        table_page.setObjectName("PantryTablePage")
+
+        table_layout = QVBoxLayout(table_page)
+        table_layout.setContentsMargins(0, 0, 0, 0)
+        table_layout.setSpacing(6)
+
+        table_hint = QLabel(
+            "Live stock, freshness and restocking controls"
+        )
+        table_hint.setObjectName("MutedLabel")
+        table_layout.addWidget(table_hint)
+
+        self.pantry_table = QTableWidget(0, 6)
         self.pantry_table.setHorizontalHeaderLabels(
             [
                 "Ingredient",
@@ -345,16 +485,10 @@ class DashboardView(QWidget):
             ]
         )
 
-        self._configure_status_table(
-            self.pantry_table
-        )
+        self._configure_status_table(self.pantry_table)
 
         header = self.pantry_table.horizontalHeader()
-
-        header.setSectionResizeMode(
-            0,
-            QHeaderView.Stretch,
-        )
+        header.setSectionResizeMode(0, QHeaderView.Stretch)
 
         for column in (1, 2, 3, 4, 5):
             header.setSectionResizeMode(
@@ -362,9 +496,37 @@ class DashboardView(QWidget):
                 QHeaderView.ResizeToContents,
             )
 
-        layout.addWidget(self.pantry_table)
+        table_layout.addWidget(self.pantry_table, 1)
+
+        self.pantry_stack.addWidget(overview)
+        self.pantry_stack.addWidget(table_page)
+        self.pantry_stack.setCurrentIndex(0)
+
+        layout.addWidget(self.pantry_stack, 1)
 
         return card
+
+    def _toggle_pantry_view(self) -> None:
+        if self.pantry_stack.currentIndex() == 0:
+            self._show_pantry_table()
+        else:
+            self._show_pantry_overview()
+
+    def _show_pantry_table(self) -> None:
+        self.pantry_stack.setCurrentIndex(1)
+        self.pantry_heading.setText("Ingredient Pantry")
+        self.pantry_toggle_button.setText("← Back to Overview")
+        self.pantry_toggle_button.setToolTip(
+            "Return to the inventory overview"
+        )
+
+    def _show_pantry_overview(self) -> None:
+        self.pantry_stack.setCurrentIndex(0)
+        self.pantry_heading.setText("Inventory Intelligence")
+        self.pantry_toggle_button.setText("Ingredient Stocks →")
+        self.pantry_toggle_button.setToolTip(
+            "Open the complete live ingredient stock table"
+        )
 
     def _refresh_pantry(self) -> None:
         inventory = self.db.get_inventory()
@@ -381,6 +543,42 @@ class DashboardView(QWidget):
             str(item["ingredient"]): item
             for item in analysis
         }
+
+        shortage_count = sum(
+            1
+            for item in analysis
+            if str(item.get("status", "")) == "Shortage"
+        )
+        overstock_count = sum(
+            1
+            for item in analysis
+            if str(item.get("status", "")) == "Overstock"
+        )
+        total_items = len(inventory)
+
+        if shortage_count > 0:
+            self.pantry_summary_title.setText(
+                f"{shortage_count} ingredient"
+                f"{'s' if shortage_count != 1 else ''} need attention"
+            )
+        else:
+            self.pantry_summary_title.setText(
+                "Stock ready for service"
+            )
+
+        summary_parts = [
+            f"{total_items} ingredients tracked"
+        ]
+        if shortage_count:
+            summary_parts.append(f"{shortage_count} understock")
+        else:
+            summary_parts.append("no live shortages")
+        if overstock_count:
+            summary_parts.append(f"{overstock_count} overstock")
+
+        self.pantry_summary_text.setText(
+            "  •  ".join(summary_parts)
+        )
 
         self.pantry_table.setRowCount(
             len(inventory)
